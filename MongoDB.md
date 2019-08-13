@@ -15,7 +15,11 @@ Embedding data is one way of creating data associations. In the context of an on
 
 ## STEPS
 
-* Create the schema and the model for post and users
+* Create the schema and the model for post and users.
+* For embeded method, a user must be created first, then to create a post you find the user by name findOne({name: 'Emmanuel'}) or the find by ID findbyId(req.params.id)
+
+* Save the user.
+* NOTE: We save the user we found using either findOne() or findById()
 
 ## POST SCHEMA
 
@@ -40,4 +44,27 @@ var userSchema = new mongoose.Schema({
 });
 var User = mongoose.model("User", userSchema);
 
+```
+
+```javascript
+ User.findOne({ name: 'John Smith' }, function(err, user){
+    if (err) { 
+        console.log(err);
+    } else { 
+       user.posts.push({ 
+title: 'Post Title', 
+content: 'Post Content' 
+}); 
+
+ user.save(function(err, user) { 
+
+    if (err) { console.log(err);
+     } else { 
+        
+         console.log(user); }
+   });
+
+  }
+
+});
 ```
