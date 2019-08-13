@@ -143,3 +143,49 @@ app.get('/campgrounds', (req, res) => {
 ```javascript
  res.render('campgrounds/index', {campgrounds: allCampgrounds})
 ```
+
+* Next ask yourself, how can i get the individual id's of the campgrounds and put them into url?. This brings what is called  route params
+
+# route parameters
+
+* Any route that has semi-colon : that value becomes the params.
+
+### route with no params
+```javascript
+app.get('/campgrounds', (req, res) => {
+        
+)}
+```
+
+### route with params
+```javascript
+app.get('/campgrounds/:id', (req, res) => {
+        
+)}
+```
+
+```javascript
+app.get('/campgrounds/:campground_id', (req, res) => {
+        
+)}
+```
+* Let's say in our url we have this ```http://localhost:5000/campgrounds/354562fgf35```
+* This means our params _**/:id and /:campground_id holds this value 354562fgf35**_
+* This means params are variables that holds the value that comes after /
+* In our route we can find the params of the /:id and /:campground_id as
+
+## for /:id
+
+```javascript
+
+app.get('/campgrounds/:id', (req, res) => {
+    Campground.findById(req.params.id)
+})
+```
+## for /:comment_id
+```javascript
+
+app.get('/campgrounds/:id', (req, res) => {
+    Campground.findById(req.params.comment_id)
+})
+```
