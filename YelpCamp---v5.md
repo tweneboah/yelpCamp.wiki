@@ -71,7 +71,25 @@ module.exports = mongoose.model("Campground", campgroundSchema);
     </div>
 </div>
 <% include ../partials/footer %>
+```
 
+# Important points about the form
 
+ ```html
+ <form action="/campgrounds" method="POST">
+```
+* The action specifies the api routes this form is sending the data to.
+* This means our API route must match the the path of the action
 
+```html
+ <input class="form-control" type="text" name="description" placeholder="description">
+ <input class="form-control" type="text" name="name" placeholder="enter name">
+ <input class="form-control" type="text" name="image" placeholder="image">
+```
+* Whatever we type into form will be store into the value of description, image and name
+* So in our route we can access the values from the form as 
+```javascript
+req.body.description
+req.body.name
+req.body.image
 ```
