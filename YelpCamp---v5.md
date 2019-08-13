@@ -119,5 +119,7 @@ app.post("/campgrounds", function(req, res){
 
 # Show more info - Show details about one campground
 
-## What you need
+## Steps
+
+* Our main target is to get the individual id's of the campgrounds/post and put that id into the url, then we create an API/route to take that id in the url to search through our database using findById() and display that data on a page
 
