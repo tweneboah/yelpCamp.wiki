@@ -146,6 +146,31 @@ app.get('/campgrounds', (req, res) => {
 
 * Next ask yourself, how can i get the individual id's of the campgrounds and put them into url?. This brings what is called  route params
 
+* Before that we have to create a link on the page that display all the campgrounds so that when a user click on the link, it will that id into the url, because this tempalate has all the details including the id.
+
+```javascript
+ <a href="/campgrounds/<%= campground._id %>" class="btn btn-primary">More Info</a>
+```
+
+```html
+<div class="row text-center" style="display:flex; flex-wrap: wrap;">
+        <% campgrounds.forEach(function(campground){ %>
+            <div class="col-md-3 col-sm-6">
+                <div class="thumbnail">
+                   <img src="<%= campground.image %>">
+                   <div class="caption">
+                       <h4><%= campground.name %></h4>
+                   </div>
+                   <p>
+                       <a href="/campgrounds/<%= campground._id %>" class="btn btn-primary">More Info</a>
+                   </p>
+                </div>
+            </div>
+        <% }); %>
+    </div>
+</div>
+```
+
 # route parameters
 
 * Any route that has semi-colon : that value becomes the params.
