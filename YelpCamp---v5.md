@@ -116,3 +116,8 @@ app.post("/campgrounds", function(req, res){
 });
 
 ```
+
+# Show more info - Show details about one campground
+
+## What you need
+
