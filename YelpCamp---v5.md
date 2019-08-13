@@ -93,3 +93,26 @@ req.body.description
 req.body.name
 req.body.image
 ```
+* # Creating post route to create campground
+
+```javascript
+app.post("/campgrounds", function(req, res){
+    // get data from form and add to campgrounds array
+    var name = req.body.name;
+    var image = req.body.image;
+    let desc = req.body.description
+    var newCampground = {name: name, image: image, description: desc}
+
+    //Create a new campground and save to DB
+    Campground.create(newCampground, (err, newlyVreated) => {
+        if(err){
+            //console.log(err)
+        }else {
+            //Redirect back to campground page
+            res.redirect('/campgrounds')
+        }
+    })
+    
+});
+
+```
