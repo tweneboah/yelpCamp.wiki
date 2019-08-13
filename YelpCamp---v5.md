@@ -181,7 +181,6 @@ app.get('/campgrounds', (req, res) => {
         
 )}
 ```
-
 ### route with params
 ```javascript
 app.get('/campgrounds/:id', (req, res) => {
@@ -210,7 +209,10 @@ app.get('/campgrounds/:id', (req, res) => {
 ## for /:comment_id
 ```javascript
 
-app.get('/campgrounds/:id', (req, res) => {
+app.get('/campgrounds/:comment_id', (req, res) => {
     Campground.findById(req.params.comment_id)
 })
 ```
+
+* # Next, Creating a comment for a particular campground/post
+
