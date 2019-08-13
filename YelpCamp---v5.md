@@ -123,3 +123,23 @@ app.post("/campgrounds", function(req, res){
 
 * Our main target is to get the individual id's of the campgrounds/post and put that id into the url, then we create an API/route to take that id in the url to search through our database using findById() and display that data on a page
 
+## Get route to fetch all the campgrounds
+```javascript
+app.get('/campgrounds', (req, res) => {
+    //Get All campgrounds from DB
+    Campground.find({}, (err, allCampgrounds)=> {
+        if(err){
+            console.log(err)
+        }else {
+            res.render('campgrounds/index', {campgrounds: allCampgrounds})
+        }
+    })
+})
+
+```
+
+* After fetching then we pass the data to the template to display as this
+
+```javascript
+ res.render('campgrounds/index', {campgrounds: allCampgrounds})
+```
